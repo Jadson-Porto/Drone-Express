@@ -89,3 +89,26 @@ export const consumidoresApi = {
     request<{ message: string }>(`/consumidores/${id}`, { method: "DELETE" }),
 };
 
+// ─── Produtos ────────────────────────────────────────────────────────────────────
+
+export const produtosApi = {
+  listar: () =>
+    request<{ Produtos: Produto[] }>("/produtos/").then((r) => r.Produtos),
+  porEntrega: async (id_entrega: number): Promise<Produto[]> => {
+    const todos = await produtosApi.listar();
+    return todos.filter((p) => p.id_entrega === id_entrega);
+  },
+  criar: (body: ProdutoInput) =>
+    request<Produto>("/produtos/", { method: "POST", body: JSON.stringify(body) }),
+  atualizar: (id: number, body: ProdutoInput) =>
+    request<Produto>(`/produtos/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  patch: (id: number, body: ProdutoUpdate) =>
+    request<Produto>(`/produtos/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  deletar: (id: number) =>
+    request<{ message: string }>(`/produtos/${id}`, { method: "DELETE" }),
+};
+
+// ─── Entregas ────────────────────────────────────────────────────────────────────
+
+// ─── Empresa  ────────────────────────────────────────────────────────────────────
+
