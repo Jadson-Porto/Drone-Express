@@ -109,7 +109,20 @@ export const produtosApi = {
 };
 
 // ─── Entregas ────────────────────────────────────────────────────────────────────
-
+export const entregasApi = {
+  listar: () =>
+    request<{ entregas: Entrega[] }>("/entregas/").then((r) => r.entregas),
+  buscarPorId: async (id: number): Promise<Entrega | null> => {
+    const todas = await entregasApi.listar();
+    return todas.find((e) => e.id_entrega === id) ?? null;
+  },
+  criar: (body: EntregaInput) =>
+    request<Entrega>("/entregas/", { method: "POST", body: JSON.stringify(body) }),
+  patch: (id: number, body: EntregaUpdate) =>
+    request<Entrega>(`/entregas/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  deletar: (id: number) =>
+    request<{ message: string }>(`/entregas/${id}`, { method: "DELETE" }),
+};
 // ─── Empresa  ────────────────────────────────────────────────────────────────────
 
 export const empresasApi = {
