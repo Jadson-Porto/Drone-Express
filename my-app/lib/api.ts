@@ -112,3 +112,21 @@ export const produtosApi = {
 
 // ─── Empresa  ────────────────────────────────────────────────────────────────────
 
+export const empresasApi = {
+  listar: () =>
+    request<{ empresas: Empresa[] }>("/empresas/").then((r) => r.empresas),
+  criar: (body: EmpresaInput) =>
+    request<Empresa>("/empresas/", { method: "POST", body: JSON.stringify(body) }),
+  atualizar: (id: number, body: EmpresaInput) =>
+    request<Empresa>(`/empresas/${id}`, { method: "PUT", body: JSON.stringify(body) }),
+  patch: (id: number, body: EmpresaUpdate) =>
+    request<Empresa>(`/empresas/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+  deletar: (id: number) =>
+    request<{ message: string }>(`/empresas/${id}`, { method: "DELETE" }),
+  login: async (email: string, _senha: string): Promise<Empresa> => {
+    const empresas = await empresasApi.listar();
+    const empresa = empresas.find((e) => e.email === email);
+    if (!empresa) throw new Error("Empresa não encontrada");
+    return empresa;
+  },
+};
