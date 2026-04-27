@@ -371,3 +371,12 @@ function ConsumidorForm({ initial, onSave, onClose }: {
 }
 
 // ─── Main Dashboard ───────────────────────────────────────────────────────────
+
+type Tab = "entregas" | "produtos" | "consumidores";
+type ModalKind =
+  | { type: "nova-entrega" }
+  | { type: "editar-entrega"; entrega: Entrega }
+  | { type: "novo-produto" }
+  | { type: "editar-produto"; produto: Produto }
+  | { type: "novo-consumidor" }
+  | { type: "editar-consumidor"; consumidor: Consumidor };
