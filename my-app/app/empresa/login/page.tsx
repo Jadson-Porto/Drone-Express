@@ -19,7 +19,6 @@ export default function EmpresaLoginPage() {
 
     try {
       const empresa = await empresasApi.login(email, senha);
-      // Persist session in sessionStorage so the dashboard can read it
       sessionStorage.setItem("empresa", JSON.stringify(empresa));
       router.push("/empresa/dashboard");
     } catch (err: unknown) {

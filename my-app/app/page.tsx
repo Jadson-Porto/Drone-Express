@@ -13,10 +13,10 @@ export default function Home() {
       >
         <section className="flex flex-col items-center gap-7 text-center">
           
-          {/* Logo */}
+          {}
           <div className="flex flex-col items-center gap-2 animate-fade-up animate-fade-up-delay-1">
             
-            {/* Círculo fixo */}
+            {}
             <div
               style={{
                 background: "var(--primary)",
@@ -26,10 +26,10 @@ export default function Home() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                boxShadow: "0 8px 20px rgba(0,0,0,0.2)", // 🔥 sombra bonita
+                boxShadow: "0 8px 20px rgba(0,0,0,0.2)", 
               }}
             >
-              {/* Drone maior */}
+              {}
               <Image
                 src="/dro.svg"
                 alt="Drone Express logo"
@@ -52,7 +52,7 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Headline */}
+          {}
           <div className="animate-fade-up animate-fade-up-delay-2">
             <h1
               style={{
