@@ -104,7 +104,7 @@ export const empresasApi = {
 
 export const produtosApi = {
   listar:    ()                               => request<{ Produtos: Produto[] }>("/produtos/").then(r => r.Produtos),
-  livres:    (empresa_id: number)             => request<{ Produtos: Produto[] }>(`/produtos/livres?empresa_id=${empresa_id}`).then(r => r.Produtos),
+  livres:    (empresa_id: number)             => request<{ Produtos: Produto[] }>(`/produtos/?empresa_id=${empresa_id}&livres=true`).then(r => r.Produtos),
   criar:     (b: ProdutoInput)                => request<Produto>("/produtos/", { method: "POST",  body: JSON.stringify(b) }),
   atualizar: (id: number, b: ProdutoInput)    => request<Produto>(`/produtos/${id}`, { method: "PUT",   body: JSON.stringify(b) }),
   patch:     (id: number, b: ProdutoUpdate)   => request<Produto>(`/produtos/${id}`, { method: "PATCH", body: JSON.stringify(b) }),
