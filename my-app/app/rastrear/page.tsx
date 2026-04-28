@@ -136,7 +136,7 @@ export default function RastrearPage() {
             <span style={{ fontSize: "1.25rem" }}>🏢</span>
             <div>
               <p style={{ fontSize: "0.6875rem", color: "var(--muted)", fontWeight: 700,
-                textTransform: "uppercase", letterSpacing: "0.05em" }}>Transportadora</p>
+                textTransform: "uppercase", letterSpacing: "0.05em" }}>Empresa</p>
               <p style={{ fontWeight: 700, fontSize: "0.9375rem" }}>{resultado.nome_empresa}</p>
             </div>
           </div>
