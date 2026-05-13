@@ -76,7 +76,6 @@ export default function Home() {
             </p>
           </div>
 
-          {/* Actions */}
           <div
             className="w-full animate-fade-up animate-fade-up-delay-3"
             style={{

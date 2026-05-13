@@ -12,7 +12,6 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
   return res.json() as Promise<T>;
 }
 
-// ─── Types ────────────────────────────────────────────────────────────────────
 
 export interface Consumidor {
   id_consumidor: number;
@@ -35,7 +34,7 @@ export interface Produto {
   peso:          number;
   categoria:     string;
   id_consumidor: number;
-  id_entrega:    number | null;  // null = produto livre, ainda não despachado
+  id_entrega:    number | null;  
   id_empresa:    number;
 }
 
@@ -46,7 +45,7 @@ export interface Entrega {
   datahoraconclusao: string | null;
   status:            string;
   id_empresa:        number;
-  nome_empresa:      string;   // já vem resolvido do backend
+  nome_empresa:      string;  
 }
 
 export interface RastreioPublic {
@@ -58,7 +57,6 @@ export interface RastreioPublic {
   produtos: { nome_produto: string; peso: number; categoria: string }[];
 }
 
-// ─── Input types ──────────────────────────────────────────────────────────────
 
 export type ConsumidorInput  = { nome: string; telefone: string; email?: string };
 export type ConsumidorUpdate = Partial<ConsumidorInput>;
@@ -66,15 +64,12 @@ export type ConsumidorUpdate = Partial<ConsumidorInput>;
 export type EmpresaInput  = { nome_empresa: string; email: string; cnpj: string; telefone: string; senha: string };
 export type EmpresaUpdate = Partial<EmpresaInput>;
 
-// Produto não recebe id_entrega na criação — nasce livre
 export type ProdutoInput  = { nome_produto: string; peso: number; categoria: string; id_consumidor: number; id_empresa: number };
 export type ProdutoUpdate = Partial<Omit<ProdutoInput, "id_empresa">>;
 
-// Entrega recebe lista de produto_ids para já associar na criação
-export type EntregaInput  = { datahorainicio: string; status: string; id_empresa: number; produto_ids: number[] };
+export type EntregaInput  = { datahorainicio: string; datahoraconclusao?: string | null; status: string; id_empresa: number; produto_ids: number[] };
 export type EntregaUpdate = Partial<{ datahorainicio: string; datahoraconclusao: string; status: string }>;
 
-// ─── Consumidores ─────────────────────────────────────────────────────────────
 
 export const consumidoresApi = {
   listar:    ()                               => request<{ consumidores: Consumidor[] }>("/consumidores/").then(r => r.consumidores),
@@ -84,7 +79,6 @@ export const consumidoresApi = {
   deletar:   (id: number)                     => request<{ message: string }>(`/consumidores/${id}`, { method: "DELETE" }),
 };
 
-// ─── Empresas ─────────────────────────────────────────────────────────────────
 
 export const empresasApi = {
   listar:    ()                              => request<{ empresas: Empresa[] }>("/empresas/").then(r => r.empresas),
@@ -100,7 +94,6 @@ export const empresasApi = {
   },
 };
 
-// ─── Produtos ─────────────────────────────────────────────────────────────────
 
 export const produtosApi = {
   listar:    ()                               => request<{ Produtos: Produto[] }>("/produtos/").then(r => r.Produtos),
@@ -111,7 +104,6 @@ export const produtosApi = {
   deletar:   (id: number)                     => request<{ message: string }>(`/produtos/${id}`, { method: "DELETE" }),
 };
 
-// ─── Entregas ─────────────────────────────────────────────────────────────────
 
 export const entregasApi = {
   listar:           ()                                  => request<{ entregas: Entrega[] }>("/entregas/").then(r => r.entregas),

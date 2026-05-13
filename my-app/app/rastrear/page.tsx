@@ -14,13 +14,11 @@ function statusClass(status: string) {
 
 function fmt(iso: string | null) {
   if (!iso) return "—";
-  return new Date(iso).toLocaleString("pt-BR", {
+  return new Date(iso).toLocaleDateString("pt-BR", {
     day: "2-digit", month: "2-digit", year: "numeric",
-    hour: "2-digit", minute: "2-digit",
   });
 }
 
-// Timeline steps based on status
 function statusStep(status: string): number {
   const s = status.toLowerCase();
   if (s.includes("cancel"))                              return -1;
@@ -66,7 +64,6 @@ export default function RastrearPage() {
     <div className="min-h-screen flex flex-col items-center justify-start p-4 pt-12"
       style={{ background: "var(--bg)" }}>
 
-      {/* Back */}
       <div className="w-full max-w-md mb-6 animate-fade-up">
         <Link href="/" style={{ color: "var(--muted)", fontSize: "0.875rem", fontWeight: 600,
           display: "inline-flex", alignItems: "center", gap: "0.25rem", textDecoration: "none" }}>
@@ -74,7 +71,6 @@ export default function RastrearPage() {
         </Link>
       </div>
 
-      {/* Search card */}
       <div className="card w-full max-w-md animate-fade-up animate-fade-up-delay-1">
         <h1 style={{ fontSize: "1.5rem", fontWeight: 900, letterSpacing: "-0.025em", marginBottom: "0.25rem" }}>
           📦 Rastrear Pedido
@@ -111,11 +107,9 @@ export default function RastrearPage() {
         )}
       </div>
 
-      {/* Result */}
       {resultado && (
         <div className="card w-full max-w-md animate-fade-up" style={{ marginTop: "1.25rem" }}>
 
-          {/* Header */}
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "1.25rem" }}>
             <div>
               <p style={{ fontSize: "0.6875rem", color: "var(--muted)", fontWeight: 700,
@@ -130,18 +124,16 @@ export default function RastrearPage() {
             <span className={statusClass(resultado.status)}>{resultado.status}</span>
           </div>
 
-          {/* Empresa */}
           <div style={{ background: "var(--bg)", borderRadius: "0.625rem", padding: "0.75rem 1rem",
             marginBottom: "1.25rem", display: "flex", alignItems: "center", gap: "0.625rem" }}>
             <span style={{ fontSize: "1.25rem" }}>🏢</span>
             <div>
               <p style={{ fontSize: "0.6875rem", color: "var(--muted)", fontWeight: 700,
-                textTransform: "uppercase", letterSpacing: "0.05em" }}>Empresa</p>
+                textTransform: "uppercase", letterSpacing: "0.05em" }}>Transportadora</p>
               <p style={{ fontWeight: 700, fontSize: "0.9375rem" }}>{resultado.nome_empresa}</p>
             </div>
           </div>
 
-          {/* Timeline */}
           {!cancelado && (
             <div style={{ marginBottom: "1.25rem" }}>
               <p style={{ fontSize: "0.6875rem", color: "var(--muted)", fontWeight: 700,
@@ -197,7 +189,6 @@ export default function RastrearPage() {
             </div>
           )}
 
-          {/* Datas */}
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem", marginBottom: "1.25rem" }}>
             {[
               { label: "Data de Envio",    value: fmt(resultado.datahorainicio) },
