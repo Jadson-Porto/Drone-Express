@@ -70,13 +70,6 @@ O Drone Express é uma plataforma que conecta **empresas de logística** e **con
 ```
 drone-express/
 │
-├── fast_zero/                  # Backend FastAPI
-│   ├── __init__.py
-│   ├── app.py                  # Rotas e lógica principal
-│   ├── models.py               # Modelos SQLAlchemy
-│   ├── schemas.py              # Schemas Pydantic
-│   └── database.py             # Configuração do banco
-│
 ├── my-app/                     # Frontend Next.js
 │   ├── app/
 │   │   ├── page.tsx            # Página inicial (Home)
