@@ -109,8 +109,8 @@ drone-express/
 ### 1. Clone o repositório
 
 ```bash
-git clone https://github.com/seu-usuario/drone-express.git
-cd drone-express
+git clone https://github.com/impacta-gb/ap2-frontend-next-js-grupo-fgcmj.git
+cd ap2-frontend-next-js-grupo-fgcmj
 ```
 
 ### 2. Backend (FastAPI)
@@ -313,11 +313,11 @@ Suporte nativo via `prefers-color-scheme`, sem configuração necessária.
 
 | Nome | Função |
 |---|---|
-| F... | Backend |
-| G... | Frontend |
-| C... | Backend |
-| M... | Frontend |
-| J... | Integração |
+| Filipe Machado | Front End |
+| Guilherme Oliveira Reis| BackEnd / Frontend / Integração|
+| Carlos Eduardo | FrontEnd |
+| Michael | Frontend |
+| Jadson Porto| Integração / FrontEnd |
 
 ---
 
